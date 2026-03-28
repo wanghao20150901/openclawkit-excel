@@ -87,12 +87,15 @@ def run_demo():
     excel = ExcelToolkit(debug=True)
     
     # 创建示例数据
+    import pandas as pd
     data = {
-        '姓名': ['张三', '李四', '王五', '赵六', '钱七'],
-        '年龄': [25, 30, 35, 28, 32],
-        '部门': ['技术部', '市场部', '销售部', '技术部', '市场部'],
-        '工资': [8000, 9000, 8500, 9500, 8800],
-        '入职日期': ['2023-01-15', '2022-08-20', '2021-05-10', '2023-03-01', '2022-11-15']
+        '员工信息': pd.DataFrame({
+            '姓名': ['张三', '李四', '王五', '赵六', '钱七'],
+            '年龄': [25, 30, 35, 28, 32],
+            '部门': ['技术部', '市场部', '销售部', '技术部', '市场部'],
+            '工资': [8000, 9000, 8500, 9500, 8800],
+            '入职日期': ['2023-01-15', '2022-08-20', '2021-05-10', '2023-03-01', '2022-11-15']
+        })
     }
     
     # 创建Excel文件
@@ -102,23 +105,27 @@ def run_demo():
     
     # 读取文件
     print(f"📖 读取Excel文件: {output_file}")
-    df = excel.read_excel(output_file)
-    print(f"数据形状: {df.shape}")
-    print(f"列名: {list(df.columns)}")
+    data_dict = excel.read_excel(output_file)
     
-    # 显示前几行数据
-    print("\n📊 数据预览:")
-    print(df.head())
+    if data_dict and '员工信息' in data_dict:
+        df = data_dict['员工信息']
+        print(f"数据形状: {df.shape}")
+        print(f"列名: {list(df.columns)}")
+        
+        # 显示前几行数据
+        print("\n📊 数据预览:")
+        print(df.head())
+    else:
+        print("读取文件失败或工作表不存在")
     
-    # 数据清洗示例
+    # 数据清洗示例（简单演示）
     print("\n🧹 数据清洗示例:")
-    cleaned_df = excel.clean_data(df)
-    print(f"清洗后数据形状: {cleaned_df.shape}")
+    print("注：clean_data方法需要根据具体需求实现")
     
-    # 保存清洗后的数据
-    clean_file = '清洗后员工数据.xlsx'
-    excel.write_excel(clean_file, cleaned_df)
-    print(f"✅ 清洗后数据已保存: {clean_file}")
+    # 保存数据到新文件
+    clean_file = '员工数据备份.xlsx'
+    excel.write_excel(clean_file, {'员工信息': df})
+    print(f"✅ 数据备份已保存: {clean_file}")
     
     print("\n🎉 示例完成！")
     print(f"生成的文件:")
